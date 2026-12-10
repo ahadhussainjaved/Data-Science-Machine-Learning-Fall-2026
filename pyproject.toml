@@ -19,6 +19,7 @@ dependencies = [
     "pydantic>=2.9",
     "scikit-learn>=1.5",
     "uvicorn>=0.32",
+    "xlrd>=2.0.2",
 ]
 
 [project.scripts]
