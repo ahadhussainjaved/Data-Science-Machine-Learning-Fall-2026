@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dsm_project.config import ProjectConfig
 from dsm_project.contracts import DatasetAdapter, ProjectDataset
+from dsm_project.data.breast_cancer_adapter import BreastCancerAdapter
 from dsm_project.data.concrete_adapter import ConcreteExcelAdapter
 from dsm_project.data.csv_adapter import CSVProjectAdapter
 from dsm_project.data.example import ExampleWineAdapter
@@ -15,6 +16,7 @@ def load_project_dataset(config: ProjectConfig) -> ProjectDataset:
         "example_wine": ExampleWineAdapter(),
         "csv": CSVProjectAdapter(),
         "concrete_excel": ConcreteExcelAdapter(),
+        "breast_cancer": BreastCancerAdapter(),
     }
     adapter_name = str(config.dataset["adapter"])
 
