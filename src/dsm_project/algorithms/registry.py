@@ -6,20 +6,21 @@ from collections.abc import Callable
 from typing import Any
 
 from dsm_project.algorithms.linear import BatchLinearRegressor
+from dsm_project.algorithms.student.linear_regression import (
+    ConcreteLinearRegressor,
+)
 
 EstimatorFactory = Callable[..., Any]
 
-# The transparent linear regressor is the completed exemplar. Students add
-# reviewed implementations here; trusted-library references do not belong in
-# this mapping.
+# Keep trusted-library estimators outside this registry.
 STUDENT_ALGORITHMS: dict[str, EstimatorFactory] = {
     "batch_linear_regression": BatchLinearRegressor,
+    "concrete_linear_regression": ConcreteLinearRegressor,
 }
 
 
 def registered_student_algorithms() -> tuple[str, ...]:
     """Return stable public names for student-owned implementations."""
-
     return tuple(sorted(STUDENT_ALGORITHMS))
 
 
@@ -38,7 +39,6 @@ def create_student_algorithm(name: str, **parameters: Any) -> Any:
     ValueError
         If ``name`` has not been registered as student-owned code.
     """
-
     try:
         factory = STUDENT_ALGORITHMS[name]
     except KeyError as error:

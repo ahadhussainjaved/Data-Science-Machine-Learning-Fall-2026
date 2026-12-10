@@ -13,6 +13,9 @@ from dsm_project.algorithms import (
     create_student_algorithm,
     registered_student_algorithms,
 )
+from dsm_project.algorithms.student.linear_regression import (
+    ConcreteLinearRegressor,
+)
 
 
 def test_baselines_learn_only_training_target_summaries() -> None:
@@ -55,11 +58,19 @@ def test_estimators_reject_use_before_fit() -> None:
 
 
 def test_student_registry_exposes_only_explicit_implementations() -> None:
-    assert registered_student_algorithms() == ("batch_linear_regression",)
+    assert registered_student_algorithms() == (
+        "batch_linear_regression",
+        "concrete_linear_regression",
+    )
+
     estimator = create_student_algorithm(
-        "batch_linear_regression", learning_rate=0.05
+        "batch_linear_regression",
+        learning_rate=0.05,
     )
     assert isinstance(estimator, BatchLinearRegressor)
+
+    concrete = create_student_algorithm("concrete_linear_regression")
+    assert isinstance(concrete, ConcreteLinearRegressor)
 
     with pytest.raises(ValueError, match="Unknown student algorithm"):
         create_student_algorithm("logistic_regression")
