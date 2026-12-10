@@ -1,0 +1,55 @@
+[project]
+name = "Breast cancer sample classification"
+intended_user = "A student investigating binary classification"
+
+[dataset]
+adapter = "breast_cancer"
+name = "Breast Cancer Wisconsin Diagnostic"
+source = "https://doi.org/10.24432/C5DW2B"
+license = "CC BY 4.0"
+observation_unit = "one recorded breast mass sample"
+identifier = "observation_id"
+feature_columns = [
+    "mean radius",
+    "mean texture",
+    "mean perimeter",
+    "mean area",
+    "mean smoothness",
+    "mean compactness",
+    "mean concavity",
+    "mean concave points",
+    "mean symmetry",
+    "mean fractal dimension",
+    "radius error",
+    "texture error",
+    "perimeter error",
+    "area error",
+    "smoothness error",
+    "compactness error",
+    "concavity error",
+    "concave points error",
+    "symmetry error",
+    "fractal dimension error",
+    "worst radius",
+    "worst texture",
+    "worst perimeter",
+    "worst area",
+    "worst smoothness",
+    "worst compactness",
+    "worst concavity",
+    "worst concave points",
+    "worst symmetry",
+    "worst fractal dimension",
+]
+
+[tasks.classification]
+name = "distinguish malignant from benign recorded samples"
+target = "is_malignant"
+positive_event = "malignant"
+metric = "balanced_accuracy"
+
+[split]
+random_state = 438
+test_fraction = 0.20
+validation_fraction = 0.20
+strategy = "stratified"
