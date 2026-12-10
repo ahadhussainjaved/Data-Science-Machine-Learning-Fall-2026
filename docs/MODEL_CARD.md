@@ -78,3 +78,18 @@ These opposing errors show why a small overall mean residual does not imply cons
 Retain the model as an educational baseline. It has not been promoted to the prediction API.
 
 Before any deployment, define supported inputs, error-handling behavior, model identity, monitoring, and rollback. Final evaluation and a documented promotion decision remain pending.
+## Additional numerical verification
+
+On the concrete validation partition, the largest absolute difference between
+student and trusted least-squares predictions was approximately
+3.054 × 10⁻⁷ MPa.
+
+An automated integration test now requires prediction agreement within
+10⁻⁵ MPa, confirms optimizer convergence, and independently checks that the
+recorded final training objective matches the fitted model's training error.
+
+Test: [Concrete numerical verification](../tests/test_concrete_verification.py).
+
+This supports implementation correctness for this experiment. It does not
+remove the model's predictive limitations or establish clinical, engineering,
+or safety suitability. Final-test performance remains unevaluated.
