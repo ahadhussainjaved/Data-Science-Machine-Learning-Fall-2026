@@ -28,6 +28,7 @@ jobs:
           uv sync --locked
           uv run python scripts/setup_project.py
           uv run ruff check src tests scripts
+          uv run python scripts/download_concrete.py
           uv run pytest -q
 
       - name: Build distributable artifacts
