@@ -374,3 +374,25 @@ If setup fails, include the command, complete error, operating system,
 `uv --version`, `uv run python --version`, and `uv run python -c "import sys;
 print(sys.executable)"` in a bug issue. Do not solve environment problems by
 installing unrelated packages globally.
+## Student investigation: Concrete compressive strength
+
+**Question:** How well can linear regression predict concrete strength for
+previously unseen mixture compositions at specified curing ages?
+
+### Implementation and notebook mapping
+
+| Algorithm | Package implementation | Teaching notebook | Correctness tests |
+|---|---|---|---|
+| Linear regression using batch gradient descent | [Implementation](src/dsm_project/algorithms/student/linear_regression.py) | [Concrete case study](notebooks/01-concrete-linear-regression.ipynb) | [Algorithm tests](tests/test_student_linear_regression.py) |
+
+The implementation is registered as `concrete_linear_regression`.
+Scikit-learn's least-squares estimator is used as a trusted comparison.
+
+### Reproduce the investigation
+
+Run these commands from the repository root:
+
+```powershell
+uv sync --locked
+uv run python scripts/setup_project.py
+uv run python scripts/download_concrete.py
