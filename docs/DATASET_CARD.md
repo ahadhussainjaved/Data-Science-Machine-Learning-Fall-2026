@@ -91,3 +91,20 @@ We will group observations by their seven ingredient values. All rows with the s
 We will reserve separate training, validation, and final-test groups. Preprocessing will be fitted on training data only. Validation data will guide model choices; final-test data will remain unused until those choices are frozen.
 
 Exact ingredient matching cannot identify related batches or near-identical mixtures, so some dependence may remain.
+
+## Verified grouped partition sizes
+
+Using random seed 438 and exact matching on the seven ingredient columns:
+
+| Partition | Rows | Distinct mixture compositions |
+|---|---:|---:|
+| Training | 597 | 256 |
+| Validation | 253 | 86 |
+| Final test | 180 | 86 |
+| Total | 1,030 | 428 |
+
+No recorded mixture composition is shared between partitions.
+
+The configured fractions apply to mixture groups, not individual rows. Row proportions differ because mixture groups have different numbers of observations.
+
+Only partition sizes and group separation have been checked. Final-test target values and model performance have not been examined.
