@@ -1,0 +1,41 @@
+[project]
+name = "Concrete compressive strength prediction"
+intended_user = "A student investigating strength prediction for unseen concrete mixtures"
+
+[dataset]
+adapter = "concrete_excel"
+name = "Concrete Compressive Strength"
+source = "https://doi.org/10.24432/C5PK67"
+license = "CC BY 4.0"
+path = "data/local/Concrete_Data.xls"
+observation_unit = "one concrete strength measurement at a recorded curing age"
+identifier = "observation_id"
+feature_columns = [
+    "cement",
+    "blast_furnace_slag",
+    "fly_ash",
+    "water",
+    "superplasticizer",
+    "coarse_aggregate",
+    "fine_aggregate",
+    "age",
+]
+
+[tasks.regression]
+name = "predict strength for unseen mixture compositions"
+target = "compressive_strength"
+metric = "root_mean_squared_error"
+
+[split]
+random_state = 438
+test_fraction = 0.20
+validation_fraction = 0.20
+group_columns = [
+    "cement",
+    "blast_furnace_slag",
+    "fly_ash",
+    "water",
+    "superplasticizer",
+    "coarse_aggregate",
+    "fine_aggregate",
+]
