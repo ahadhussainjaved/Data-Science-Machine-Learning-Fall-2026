@@ -74,9 +74,9 @@ The reference reported a warning that its optimization had not converged before 
 
 We have not selected new settings based on final-test performance.
 
-## Remaining analysis
+## Notebook analysis and remaining work
 
-Our teaching notebook will examine class-specific errors, confusion patterns, example mistakes, and uncertainty.
+Our teaching notebook examines class-specific errors, confusion patterns, example mistakes, and uncertainty. Wilson intervals are reported with their independence assumptions and limitations.
 
 Any additional candidate comparisons must use a documented development selection rule. Final-test scoring remains reserved until the procedure is frozen.
 
