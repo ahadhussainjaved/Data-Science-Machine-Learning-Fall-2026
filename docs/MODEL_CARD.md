@@ -39,17 +39,17 @@ The model minimizes half the mean squared error using full-batch gradient descen
 
 No recorded mixture composition overlaps between partitions.
 
-Comparisons use a training-mean baseline and scikit-learn's unregularized least-squares estimator. The student model converged after 13,311 updates.
+Comparisons use a training-mean baseline and scikit-learn's unregularized least-squares estimator. Our model converged after 13,311 updates.
 
 ## Validation evidence
 
 | Model | RMSE (MPa) | MAE (MPa) | R² |
 |---|---:|---:|---:|
 | Training-mean baseline | 18.359 | 14.485 | −0.021 |
-| Student linear regression | 11.197 | 8.964 | 0.620 |
+| Our linear regression | 11.197 | 8.964 | 0.620 |
 | Trusted linear regression | 11.197 | 8.964 | 0.620 |
 
-The student and reference metrics agree to the displayed precision.
+Our metrics and the reference metrics agree to the displayed precision.
 
 The 95% grouped bootstrap RMSE interval is 9.621–12.663 MPa, using 2,000 resamples and seed 438. Predictions remain fixed; the interval excludes training and model-selection uncertainty.
 
@@ -81,7 +81,7 @@ Before any deployment, define supported inputs, error-handling behavior, model i
 ## Additional numerical verification
 
 On the concrete validation partition, the largest absolute difference between
-student and trusted least-squares predictions was approximately
+our predictions and trusted least-squares predictions was approximately
 3.054 × 10⁻⁷ MPa.
 
 An automated integration test now requires prediction agreement within

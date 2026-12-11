@@ -374,7 +374,7 @@ If setup fails, include the command, complete error, operating system,
 `uv --version`, `uv run python --version`, and `uv run python -c "import sys;
 print(sys.executable)"` in a bug issue. Do not solve environment problems by
 installing unrelated packages globally.
-## Student investigation: Concrete compressive strength
+## Our investigation: Concrete compressive strength
 
 **Question:** How well can linear regression predict concrete strength for
 previously unseen mixture compositions at specified curing ages?

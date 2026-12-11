@@ -24,7 +24,7 @@ Support vector machines are optional additional scope and do not replace the ens
 - Separate training, validation, and final-test roles.
 - Fit preprocessing on training observations only.
 - Match partitioning to dependence, class balance, and the investigation.
-- Compare student implementations with simple baselines and trusted references.
+- Compare our implementations with simple baselines and trusted references.
 - Report appropriate metrics, uncertainty, and important failure patterns.
 - Keep final-test scoring reserved until development choices are frozen.
 
