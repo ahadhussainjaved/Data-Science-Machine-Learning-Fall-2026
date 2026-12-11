@@ -383,7 +383,7 @@ previously unseen mixture compositions at specified curing ages?
 
 | Algorithm | Package implementation | Teaching notebook | Correctness tests |
 |---|---|---|---|
-| Linear regression using batch gradient descent | [Implementation](src/dsm_project/algorithms/student/linear_regression.py) | [Concrete case study](notebooks/01-concrete-linear-regression.ipynb) | [Algorithm tests](tests/test_student_linear_regression.py) |
+| Linear regression using batch gradient descent | [Implementation](src/dsm_project/algorithms/student/linear_regression.py) | [Concrete case study](notebooks/supervised/01-concrete-linear-regression.ipynb) | [Algorithm tests](tests/test_student_linear_regression.py) |
 
 The implementation is registered as `concrete_linear_regression`.
 Scikit-learn's least-squares estimator is used as a trusted comparison.
