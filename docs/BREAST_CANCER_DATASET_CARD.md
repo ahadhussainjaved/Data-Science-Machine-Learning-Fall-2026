@@ -74,7 +74,7 @@ Fit preprocessing on training observations only. Use validation evidence for dev
 
 Assess class-specific errors and predicted probabilities alongside aggregate performance. In particular, report malignant recall and false negatives explicitly.
 
-Partitioning is implemented and tested. Model evaluation remains pending.
+We have implemented and tested partitioning and development evaluation. Our teaching notebook includes validation results, uncertainty, and failure analysis. Final-test evaluation remains reserved.
 
 ## Implemented stratified partitions
 
@@ -118,3 +118,9 @@ Paths relative to the repository root:
 - Data tests: `tests/test_breast_cancer_data.py`.
 - Split implementation: `src/dsm_project/data/stratified_splitting.py`.
 - Split tests: `tests/test_stratified_splitting.py`.
+
+## Related investigation records
+
+- [Teaching notebook](../notebooks/supervised/02-breast-cancer-logistic-regression.ipynb)
+- [Model card](BREAST_CANCER_MODEL_CARD.md)
+- [Evaluation tests](../tests/test_breast_cancer_experiments.py)
