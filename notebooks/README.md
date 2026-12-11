@@ -1,4 +1,4 @@
-# Student Investigations
+# Project Investigations
 
 Project notebooks are organized into:
 
@@ -36,7 +36,7 @@ Select the project environment, restart the kernel, and run all cells in order. 
 
 ## Automated checks
 
-Student notebooks are discovered recursively, including nested learning folders.
+Project notebooks are discovered recursively, including nested learning folders.
 
 Run from the repository root:
 

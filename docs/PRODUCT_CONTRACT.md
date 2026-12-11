@@ -71,7 +71,7 @@ For any later model comparison on this dataset, define the selection rule before
 - Configuration: `configs/concrete.toml`
 - Data adapter: `src/dsm_project/data/concrete_adapter.py`
 - Grouped partitions: `src/dsm_project/data/splitting.py`
-- Student estimator: `src/dsm_project/algorithms/student/linear_regression.py`
+- Our estimator: `src/dsm_project/algorithms/student/linear_regression.py`
 - Development evaluation: `src/dsm_project/experiments/concrete.py`
 - Uncertainty calculation: `src/dsm_project/evaluation/uncertainty.py`
 - Teaching notebook: `notebooks/supervised/01-concrete-linear-regression.ipynb`
@@ -82,7 +82,7 @@ The download script obtains the public dataset and verifies its checksum. Raw da
 
 ### Remaining integration
 
-The existing example training command, model artifact, API, browser client, and monitoring are template infrastructure. They have not been promoted to serve the concrete student model.
+The existing example training command, model artifact, API, browser client, and monitoring are template infrastructure. They have not been promoted to serve our concrete model.
 
 Any future promotion must document model identity, input order and units, validation, limitations, monitoring, and rollback.
 
