@@ -74,7 +74,7 @@ For any later model comparison on this dataset, define the selection rule before
 - Student estimator: `src/dsm_project/algorithms/student/linear_regression.py`
 - Development evaluation: `src/dsm_project/experiments/concrete.py`
 - Uncertainty calculation: `src/dsm_project/evaluation/uncertainty.py`
-- Teaching notebook: `notebooks/01-concrete-linear-regression.ipynb`
+- Teaching notebook: `notebooks/supervised/01-concrete-linear-regression.ipynb`
 
 Paths above are relative to the repository root.
 
