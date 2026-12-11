@@ -70,19 +70,35 @@ The adapter preserves unscaled measurements. It does not fit preprocessing or cr
 
 ## Evaluation plan
 
-Use reproducible, stratified training, validation, and final-test partitions.
-
 Fit preprocessing on training observations only. Use validation evidence for development and reserve final-test scoring until the procedure is frozen.
 
 Assess class-specific errors and predicted probabilities alongside aggregate performance. In particular, report malignant recall and false negatives explicitly.
 
-Partitioning and model evaluation remain to be implemented.
+Partitioning is implemented and tested. Model evaluation remains pending.
+
+## Implemented stratified partitions
+
+The split uses random seed 438 and stratifies by `is_malignant`.
+
+| Partition | Observations | Purpose |
+|---|---:|---|
+| Training | 341 | Fit preprocessing and model parameters |
+| Validation | 114 | Develop and compare models |
+| Final test | 114 | Evaluate the frozen procedure later |
+
+Every observation appears in exactly one partition. No row positions overlap, and class proportions are approximately preserved.
+
+Validation and test fractions each represent 20% of the full dataset. Integer rounding determines the final partition sizes.
+
+The splitter does not fit preprocessing or a model. It uses labels only to stratify the partitions.
+
+This is row-level stratification, not patient-group separation. Original patient identifiers are unavailable in the packaged feature table.
 
 ## Limitations and responsible use
 
 Class counts are unequal. Accuracy alone may conceal important errors.
 
-The packaged feature table does not expose original patient identifiers. A generated row identifier supports traceability but does not establish patient-level independence.
+A generated row identifier supports traceability but does not establish patient-level independence.
 
 The absence of duplicate feature rows does not prove independence. Sampling and population coverage limit generalization claims.
 
@@ -92,6 +108,13 @@ Results must not be used to diagnose patients or make treatment decisions.
 
 ## Verification
 
-Automated tests check dataset size, feature boundaries, original measurements, label conversion, and rejection of invalid configuration.
+Data tests check dataset size, feature boundaries, original measurements, label conversion, and rejection of invalid configuration.
 
-Test file: `tests/test_breast_cancer_data.py`.
+Split tests verify coverage, partition sizes, class proportions, reproducibility, and rejection of invalid settings and labels.
+
+Paths relative to the repository root:
+
+- Data adapter: `src/dsm_project/data/breast_cancer_adapter.py`.
+- Data tests: `tests/test_breast_cancer_data.py`.
+- Split implementation: `src/dsm_project/data/stratified_splitting.py`.
+- Split tests: `tests/test_stratified_splitting.py`.
