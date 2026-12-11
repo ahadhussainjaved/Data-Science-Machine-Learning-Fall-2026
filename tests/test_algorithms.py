@@ -19,6 +19,7 @@ from dsm_project.algorithms.student.linear_regression import (
 from dsm_project.algorithms.student.logistic_regression import (
     BatchLogisticClassifier,
 )
+from dsm_project.algorithms.student.neural_network import NumpyMLPClassifier
 
 
 def test_baselines_learn_only_training_target_summaries() -> None:
@@ -65,6 +66,7 @@ def test_student_registry_exposes_only_explicit_implementations() -> None:
         "batch_linear_regression",
         "concrete_linear_regression",
         "logistic_regression",
+        "neural_network",
     )
 
     exemplar = create_student_algorithm(
@@ -82,6 +84,13 @@ def test_student_registry_exposes_only_explicit_implementations() -> None:
     )
     assert isinstance(logistic, BatchLogisticClassifier)
     assert logistic.l2_strength == 0.02
+
+    network = create_student_algorithm(
+        "neural_network",
+        hidden_layer_sizes=(8, 4),
+    )
+    assert isinstance(network, NumpyMLPClassifier)
+    assert network.hidden_layer_sizes == (8, 4)
 
     with pytest.raises(ValueError, match="Unknown student algorithm"):
         create_student_algorithm("unregistered_algorithm")
