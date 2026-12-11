@@ -324,6 +324,7 @@ dependencies = [
     { name = "pandas" },
     { name = "pydantic" },
     { name = "scikit-learn" },
+    { name = "threadpoolctl" },
     { name = "uvicorn" },
     { name = "xlrd" },
 ]
@@ -347,6 +348,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=2.2" },
     { name = "pydantic", specifier = ">=2.9" },
     { name = "scikit-learn", specifier = ">=1.5" },
+    { name = "threadpoolctl", specifier = ">=3.7.0" },
     { name = "uvicorn", specifier = ">=0.32" },
     { name = "xlrd", specifier = ">=2.0.2" },
 ]
