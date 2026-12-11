@@ -114,8 +114,7 @@ Twenty-one tests using constructed files verify decoding, alignment,
 pixel order, scaling, partition selection, and invalid-input handling.
 They do not require the original dataset or open the official test set.
 
-Development partitions, our neural-network implementation, and the teaching
-notebook remain pending.
+Our development partitions are implemented and tested. Our neural-network implementation and teaching notebook remain pending.
 
 ## Package interfaces
 
@@ -123,3 +122,28 @@ notebook remain pending.
 - Loading function: `load_fashion_mnist`.
 - Fixed preprocessing: `flatten_and_scale`.
 - Tests: `tests/test_fashion_mnist_data.py`.
+## Verified development partitions
+
+We split only the official training partition, using stratification,
+validation fraction 0.20, and random seed 438.
+
+| Partition | Images | Images per category |
+|---|---:|---:|
+| Training | 48,000 | 4,800 |
+| Validation | 12,000 | 1,200 |
+
+Every official training observation appears exactly once across these
+partitions. No observation positions overlap.
+
+The official test files were not loaded or included in this split.
+
+Our splitter returns image positions without fitting preprocessing or a model.
+It explicitly rejects data marked as the official test partition.
+
+Eighteen tests using constructed images verify coverage, balance,
+reproducibility, partition boundaries, and invalid-input handling.
+
+- Implementation: `src/dsm_project/data/fashion_mnist_splitting.py`.
+- Tests: `tests/test_fashion_mnist_splitting.py`.
+
+Our neural-network implementation and teaching notebook remain pending.
