@@ -16,6 +16,9 @@ from dsm_project.algorithms import (
 from dsm_project.algorithms.student.linear_regression import (
     ConcreteLinearRegressor,
 )
+from dsm_project.algorithms.student.logistic_regression import (
+    BatchLogisticClassifier,
+)
 
 
 def test_baselines_learn_only_training_target_summaries() -> None:
@@ -61,19 +64,27 @@ def test_student_registry_exposes_only_explicit_implementations() -> None:
     assert registered_student_algorithms() == (
         "batch_linear_regression",
         "concrete_linear_regression",
+        "logistic_regression",
     )
 
-    estimator = create_student_algorithm(
+    exemplar = create_student_algorithm(
         "batch_linear_regression",
         learning_rate=0.05,
     )
-    assert isinstance(estimator, BatchLinearRegressor)
+    assert isinstance(exemplar, BatchLinearRegressor)
 
     concrete = create_student_algorithm("concrete_linear_regression")
     assert isinstance(concrete, ConcreteLinearRegressor)
 
+    logistic = create_student_algorithm(
+        "logistic_regression",
+        l2_strength=0.02,
+    )
+    assert isinstance(logistic, BatchLogisticClassifier)
+    assert logistic.l2_strength == 0.02
+
     with pytest.raises(ValueError, match="Unknown student algorithm"):
-        create_student_algorithm("logistic_regression")
+        create_student_algorithm("unregistered_algorithm")
 
 
 def test_batch_linear_regressor_composes_with_sklearn_pipeline() -> None:
