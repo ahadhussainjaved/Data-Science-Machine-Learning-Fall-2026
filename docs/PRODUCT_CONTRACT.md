@@ -2,94 +2,117 @@
 
 ## Users and decisions
 
-This project serves students and readers learning how machine-learning mathematics becomes reusable, tested code and reproducible applied analysis.
+Our project serves readers learning how machine-learning mathematics becomes reusable, tested code and reproducible applied analysis.
 
-The current investigation asks whether mixture composition and curing age can predict concrete compressive strength for previously unseen recorded mixture compositions.
+We currently investigate concrete-strength regression and breast-cancer sample classification.
 
-Results support educational comparison of modeling assumptions and prediction errors. They must not automate construction approval, structural certification, or safety decisions.
-
-Additional investigations will be documented as datasets are selected.
+Our results support educational comparisons. They must not automate structural certification, clinical diagnosis, or treatment decisions.
 
 ## Dataset suite
 
 ### Concrete Compressive Strength
 
 - **Source:** https://doi.org/10.24432/C5PK67
-- **License:** CC BY 4.0
-- **Observation:** One laboratory strength measurement at a specified curing age.
+- **License:** CC BY 4.0.
+- **Observation:** One laboratory strength measurement at a recorded curing age.
 - **Inputs:** Seven ingredient quantities and curing age.
-- **Target:** Concrete compressive strength in MPa.
-- **Availability boundary:** Ingredient quantities and requested curing age must be known when predicting; measured strength is excluded from inputs.
-- **Sampling and coverage:** Generalization beyond the recorded mixtures, materials, and testing conditions remains uncertain.
-- **Documentation:** [Dataset card](DATASET_CARD.md).
+- **Target:** Compressive strength in MPa.
+- **Availability boundary:** Composition and requested age are known before prediction; measured strength is excluded from inputs.
+- **Records:** [Dataset card](DATASET_CARD.md) and [model card](MODEL_CARD.md).
 
-## Task-algorithm matrix
+### Breast Cancer Wisconsin Diagnostic
 
-Every algorithm explicitly required by the professor must receive a package implementation, tests, and notebook coverage. Pending entries are remaining work, not exclusions.
+- **Source:** https://doi.org/10.24432/C5DW2B
+- **License:** CC BY 4.0.
+- **Observation:** One recorded breast mass sample represented by image-derived measurements.
+- **Inputs:** Thirty numerical features.
+- **Target:** `is_malignant`, with malignant encoded as 1.
+- **Availability boundary:** Features require an acquired and processed sample image. Identifiers and both target representations are excluded from inputs.
+- **Records:** [Dataset card](BREAST_CANCER_DATASET_CARD.md) and [model card](BREAST_CANCER_MODEL_CARD.md).
+
+Sampling, dependence, and population coverage limit both investigations.
+
+## Required algorithm coverage
+
+Every required algorithm must have a package implementation, tests, and notebook coverage. Pending entries are remaining work, not exclusions.
 
 | Required algorithm | Investigation | Status |
 |---|---|---|
-| Linear regression | Concrete strength prediction | Implemented; development notebook available; final testing pending |
-| Logistic regression | Dataset and classification question pending | Pending |
-| Neural network | Dataset and question pending | Pending |
-| K-nearest neighbors | Dataset and question pending | Pending |
-| Classification tree | Dataset and classification question pending | Pending |
-| Regression tree | Dataset and regression question pending | Pending |
-| Random forest | Dataset and question pending | Pending |
-| Additional ensemble method | Method, dataset, and question pending | Pending |
-| PCA | Dataset and representation question pending | Pending |
-| K-means | Dataset and structure question pending | Pending |
-| DBSCAN | Dataset and density question pending | Pending |
+| Linear regression | Concrete strength | Development implementation, evaluation, and notebook available; final testing pending |
+| Logistic regression | Breast cancer samples | Development implementation, evaluation, and notebook available; final testing pending |
+| Neural network | To be selected | Pending |
+| K-nearest neighbors | To be selected | Pending |
+| Classification tree | To be selected | Pending |
+| Regression tree | To be selected | Pending |
+| Random forest | To be selected | Pending |
+| AdaBoost | To be selected | Selected as the additional ensemble; implementation pending |
+| PCA | To be selected | Pending |
+| K-means | To be selected | Pending |
+| DBSCAN | To be selected | Pending |
 
-Support vector machines appear in the template guidance but are not in the professor's supplied required list. Their inclusion remains additional scope.
+Support vector machines are optional additional scope.
 
-Implementation, notebook, and test links are maintained in the root README.
+We maintain implementation, notebook, and test links in the root README and learning-section READMEs.
 
 ## Evaluation contract
 
-### Concrete investigation
+### Shared boundaries
 
-- Keep identical recorded ingredient compositions in the same partition.
-- Use 597 training, 253 validation, and 180 reserved final-test observations.
 - Fit preprocessing and model parameters on training observations only.
-- Use validation evidence for development and diagnostics.
-- Compare against the training-mean baseline and a trusted least-squares implementation.
-- Use RMSE in MPa as the primary metric; report MAE and R² as complementary evidence.
-- Examine residuals and performance across curing-age ranges.
-- Estimate validation RMSE variability by resampling complete mixture groups.
-- State that the bootstrap holds predictions fixed and excludes training and model-selection uncertainty.
-- Keep final-test scoring reserved until model choices and the evaluation procedure are frozen.
+- Use validation evidence for development, diagnostics, and documented selection.
+- Keep final-test scoring reserved until the procedure is frozen.
+- Compare our implementations with simple baselines and matched trusted references.
+- Report uncertainty, important errors, and limitations alongside aggregate scores.
+- Define selection rules before fitting additional candidates.
+- Do not select settings using final-test performance.
 
-Current evidence supports retaining linear regression as a baseline. No engineering acceptance threshold has been established.
+### Concrete regression
 
-For any later model comparison on this dataset, define the selection rule before fitting new candidates. Do not select or tune models using final-test performance.
+We group observations by exact matching on seven ingredient quantities.
+
+The partitions contain 597 training, 253 validation, and 180 reserved test observations. No recorded mixture composition overlaps between partitions.
+
+RMSE in MPa is our primary metric. We also report MAE, R², residual patterns, and curing-age diagnostics.
+
+Our grouped bootstrap resamples complete validation mixtures with predictions fixed. It excludes training and model-selection uncertainty.
+
+### Breast cancer classification
+
+We stratify by the malignant indicator using seed 438.
+
+The partitions contain 341 training, 114 validation, and 114 reserved test observations. No row positions overlap, but patient-level independence is not established.
+
+Balanced accuracy is our primary metric. We also report malignant recall, benign recall, precision, confusion counts, ranking metrics, log loss, and Brier score.
+
+Our initial settings are L2 strength 0.01 and threshold 0.5. These are development conventions, not clinically established settings.
+
+Wilson intervals hold the classifier and threshold fixed and assume independent binomial observations. They exclude training, selection, and distribution-shift uncertainty.
 
 ## System interfaces
 
-### Implemented investigation path
+Our reusable data adapters, partitioning, algorithms, evaluation, and uncertainty calculations live under `src/dsm_project/`.
 
-- Configuration: `configs/concrete.toml`
-- Data adapter: `src/dsm_project/data/concrete_adapter.py`
-- Grouped partitions: `src/dsm_project/data/splitting.py`
-- Our estimator: `src/dsm_project/algorithms/student/linear_regression.py`
-- Development evaluation: `src/dsm_project/experiments/concrete.py`
-- Uncertainty calculation: `src/dsm_project/evaluation/uncertainty.py`
-- Teaching notebook: `notebooks/supervised/01-concrete-linear-regression.ipynb`
+Our investigations use:
+
+| Investigation | Configuration | Notebook |
+|---|---|---|
+| Concrete regression | `configs/concrete.toml` | `notebooks/supervised/01-concrete-linear-regression.ipynb` |
+| Breast cancer classification | `configs/breast_cancer.toml` | `notebooks/supervised/02-breast-cancer-logistic-regression.ipynb` |
 
 Paths above are relative to the repository root.
 
-The download script obtains the public dataset and verifies its checksum. Raw data stay in the ignored `data/local/` folder.
+Our learning sections are organized under `notebooks/supervised/` and `notebooks/unsupervised/`.
 
-### Remaining integration
+The concrete download script verifies the original file's checksum. Raw concrete data remain in the ignored `data/local/` folder. Breast cancer data load from the installed scikit-learn package.
 
-The existing example training command, model artifact, API, browser client, and monitoring are template infrastructure. They have not been promoted to serve our concrete model.
+The existing reference training command, API, browser client, and monitoring remain template infrastructure. Neither investigation has been promoted into a released prediction service.
 
-Any future promotion must document model identity, input order and units, validation, limitations, monitoring, and rollback.
+Any promotion must separately document artifact identity, feature order, input validation, limitations, monitoring, and rollback.
 
 ## Responsible-use boundary
 
-Predictions are educational estimates, not substitutes for laboratory testing or qualified engineering judgment.
+We preserve dataset attribution and licensing information.
 
-Regression coefficients describe associations rather than causal ingredient effects. Exact composition grouping may miss related batches and nearly identical mixtures.
+Our coefficients and associations do not establish causal effects. Strong validation scores do not establish safety, clinical suitability, or generalization to unobserved populations.
 
-Report failures and uncertainty alongside aggregate scores. Preserve source attribution and licensing information. Do not commit credentials or private data.
+We report failed predictions and uncertainty. We do not commit credentials or private data.
