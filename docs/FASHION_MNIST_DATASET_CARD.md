@@ -114,7 +114,7 @@ Twenty-one tests using constructed files verify decoding, alignment,
 pixel order, scaling, partition selection, and invalid-input handling.
 They do not require the original dataset or open the official test set.
 
-Our development partitions are implemented and tested. Our neural-network implementation and teaching notebook remain pending.
+Our development partitions are implemented and tested. Our neural-network implementation is available and tested. Development evaluation and the teaching notebook remain pending.
 
 ## Package interfaces
 
@@ -146,4 +146,4 @@ reproducibility, partition boundaries, and invalid-input handling.
 - Implementation: `src/dsm_project/data/fashion_mnist_splitting.py`.
 - Tests: `tests/test_fashion_mnist_splitting.py`.
 
-Our neural-network implementation and teaching notebook remain pending.
+Our neural-network implementation is available and tested. Development evaluation and the teaching notebook remain pending.

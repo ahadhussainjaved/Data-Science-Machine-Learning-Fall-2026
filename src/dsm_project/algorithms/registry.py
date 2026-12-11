@@ -12,6 +12,7 @@ from dsm_project.algorithms.student.linear_regression import (
 from dsm_project.algorithms.student.logistic_regression import (
     BatchLogisticClassifier,
 )
+from dsm_project.algorithms.student.neural_network import NumpyMLPClassifier
 
 EstimatorFactory = Callable[..., Any]
 
@@ -20,6 +21,7 @@ STUDENT_ALGORITHMS: dict[str, EstimatorFactory] = {
     "batch_linear_regression": BatchLinearRegressor,
     "concrete_linear_regression": ConcreteLinearRegressor,
     "logistic_regression": BatchLogisticClassifier,
+    "neural_network": NumpyMLPClassifier,
 }
 
 
